@@ -1,18 +1,23 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CartaController;
 
 Route::get('/', function () {
   return view('welcome');
 
-});
+})->name("inicio");
 
-Route::get('/cafeteria', function () {
-   //  return view('welcome');
-   return "Cafetería del instituto";
-});
+// Route::get('/cafeteria', function () {
+//    //  return view('welcome');
+//    return "Cafetería del instituto";
+// });
 
-Route::get('/productos/{codigo}', function ($codigo) {
-   //  return view('welcome');
-   return "Codigo $codigo";
-});
+// Route::get('/productos/{codigo}', function ($codigo) {
+//    //  return view('welcome');
+//    return "Codigo $codigo";
+// });
+
+Route::get('/carta', [CartaController::class, 'index'])->name('carta');
+// Le estoy mandando un array, el nombre de la clase es el controller y tiene este método 'index'
+
