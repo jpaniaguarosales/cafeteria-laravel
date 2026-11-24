@@ -1,4 +1,4 @@
-><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,10 +15,11 @@
 </body>
 </html>
 
-/*
+<!-- /*
+
 Qúe es yield?
 es como crear variables -> huecos rellenables
 cafeteriaes por defecto
 Marca los huecos
 
-*/
+*/ -->
