@@ -1,6 +1,12 @@
 
 {{-- resources/views/carta/index.blade.php --}}
-<h1>Carta</h1>
+@extends ('layouts.app')
+
+@section('titulo', 'Carta')
+
+{{-- Rellenamos la seccion contenido definida con @yield en la plantilla --}}
+@section('contenido')
+<h2>Carta</h2>
 <ul>
     @foreach ($productos as $producto)
     <li>
@@ -10,3 +16,4 @@
     </li>
     @endforeach
 </ul>
+@endsection
