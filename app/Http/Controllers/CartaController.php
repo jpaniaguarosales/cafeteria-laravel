@@ -10,7 +10,8 @@ use Illuminate\Http\Request;
 class CartaController extends Controller
 {
     // en principio esto no deberia ir aqui pero lo estamos haciendo de introduccion
-    private function carta(): array {
+    private function carta(): array
+    {
         return [
             ['codigo' => 'A', 'nombre' => 'Café solo', 'precio' => 1.20],
             ['codigo' => 'B', 'nombre' => 'Café con leche', 'precio' => 1.50],
@@ -18,10 +19,18 @@ class CartaController extends Controller
             ['codigo' => 'D', 'nombre' => 'Agua', 'precio' => 1.00],
         ];
     }
+
     public function index()
     {
         return view('carta.index', [
             'productos' => $this->carta(),
+        ]);
+    }
+
+    public function view()
+    {
+        return view('carta.view', [
+            'producto' => ['codigo' => 'A', 'nombre' => 'Café solo', 'precio' => 1.20]
         ]);
     }
 }

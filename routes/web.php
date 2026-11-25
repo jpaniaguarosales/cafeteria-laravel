@@ -21,3 +21,7 @@ Route::get('/', function () {
 Route::get('/carta', [CartaController::class, 'index'])->name('carta');
 // Le estoy mandando un array, el nombre de la clase es el controller y tiene este método 'index'
 
+Route::get('/carta/{codigo}', [CartaController::class, 'view'])->name('vista-producto');
+// Otra ruta con diferente url, cogiendo diferente metodo y llamnandole funcional
+
+
