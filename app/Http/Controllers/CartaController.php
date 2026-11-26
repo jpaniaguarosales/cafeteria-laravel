@@ -22,15 +22,26 @@ class CartaController extends Controller
 
     public function index()
     {
-        return view('carta.index', [
+        return view('carta.index', [ // vista index que esta en la carpeta carta
             'productos' => $this->carta(),
         ]);
     }
 
-    public function view()
+    public function view($codigo) // En la ruta hay una variable, ahora va en el parametro
     {
-        return view('carta.view', [
-            'producto' => ['codigo' => 'A', 'nombre' => 'Café solo', 'precio' => 1.20]
-        ]);
+        $ficha = [];
+        foreach ($this->carta() as $p) {
+            if ($codigo === $p['codigo']) {
+                $ficha = $p;
+                break;
+            }
+        }
+        if (!empty($ficha)) {
+            return view('carta.view', [
+                'producto' => $ficha // Esta clave 'producto' la usaré en la vista que s lo que devuelve
+            ]);
+        }
+
+        abort(404, 'Producto no hallado');
     }
 }

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartaController;
+use App\Http\Controllers\HorarioController;
 
 Route::get('/', function () {
   return view('welcome');
@@ -20,8 +21,13 @@ Route::get('/', function () {
 
 Route::get('/carta', [CartaController::class, 'index'])->name('carta');
 // Le estoy mandando un array, el nombre de la clase es el controller y tiene este método 'index'
-
+// El archivo index que tiene la carpeta carta
 Route::get('/carta/{codigo}', [CartaController::class, 'view'])->name('vista-producto');
 // Otra ruta con diferente url, cogiendo diferente metodo y llamnandole funcional
+
+Route::get('/horario', [HorarioController::class, 'index'])->name('horario');
+
+Route::get('/horario/{dia}', [HorarioController::class, 'dia'])->name('horario-dia');
+
 
 
