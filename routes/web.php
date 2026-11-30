@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartaController;
 use App\Http\Controllers\HorarioController;
+use App\Http\Controllers\PedidoController;
 
 Route::get('/', function () {
   return view('welcome');
@@ -28,6 +29,9 @@ Route::get('/carta/{codigo}', [CartaController::class, 'view'])->name('vista-pro
 Route::get('/horario', [HorarioController::class, 'index'])->name('horario');
 
 Route::get('/horario/{dia}', [HorarioController::class, 'dia'])->name('horario-dia');
+
+// Ruta Para el controller de Pedido
+Route::get('/pedido', [PedidoController::class, 'index'])->name('pedido');
 
 
 
