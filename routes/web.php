@@ -34,5 +34,5 @@ Route::get('/horario/{dia}', [HorarioController::class, 'dia'])->name('horario-d
 Route::get('/pedido', [PedidoController::class, 'index'])->name('pedido');
 Route::post('/pedido/guardar', [PedidoController::class, 'create'])->name('pedido.guardar');
 
-Route::get('/pedido', [PedidoController::class, 'index'])->name('pedido.ok');
+Route::get('/pedido/ok', [PedidoController::class, 'ok'])->name('pedido.ok');
 

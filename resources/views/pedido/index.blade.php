@@ -20,12 +20,12 @@
     <!-- Cada campo enseña su mensaje de error de haberlo -->
 
     @error('codigo')
-    <p>{{ $message }}</p>
+    <p class="err">  {{ $message }}</p>
     @enderror
     <p>Unidades <input name="unidades" type="number" value="{{ old('unidades') }}"></p>
 
     @error('unidades')
-    <p>{{ $message }}</p>
+    <p class="err">{{ $message }}</p>
     @enderror
 
     <button type="submit">Pedir</button>

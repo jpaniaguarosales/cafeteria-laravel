@@ -27,4 +27,17 @@ class PedidoController extends Controller
         session(['pedido' => $datos]); // simula guardar
         return redirect()->route('pedido.ok');
     }
+
+    public function ok()
+    {
+        $pedido = session('pedido');
+
+        // dd($pedido);
+        return view('pedido.ok', [
+            "pedido" => $pedido
+        ]);
+
+        // Hay ubna variable pedido en mi lista, entonces luego puedo pintar en la vista,
+        // para acceder al array en la vista tengo "pedido"
+    }
 }
