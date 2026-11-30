@@ -19,7 +19,12 @@ class PedidoController extends Controller
             'unidades' => ['required', 'integer', 'min:1'],
         ]);
         // Estas validaciones estan integradas y ya en los parametros
-        session(['pedido' => $datos]);
+
+        // Para que me salga en panatlla lo que hay en la variable
+        // Se el valor que tiene el usuario
+        // dd ($datos);
+
+        session(['pedido' => $datos]); // simula guardar
         return redirect()->route('pedido.ok');
     }
 }

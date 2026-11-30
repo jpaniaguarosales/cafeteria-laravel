@@ -14,10 +14,23 @@
     @csrf <!-- Esto es para caparlo, es obligatorio, si no esta hay error 419 -->
     <p>Código <input name="codigo" value="{{ old('codigo') }}"></p>
     <!-- El name y lo que va en los parametros (old(' ')) deben coincidir  -->
-     <!-- En una contraseña no pondriamos old porque no quiere que se quede el value
+    <!-- En una contraseña no pondriamos old porque no quiere que se quede el value
       en el formulario -->
+
+    <!-- Cada campo enseña su mensaje de error de haberlo -->
+
+    @error('codigo')
+    <p>{{ $message }}</p>
+    @enderror
     <p>Unidades <input name="unidades" type="number" value="{{ old('unidades') }}"></p>
+
+    @error('unidades')
+    <p>{{ $message }}</p>
+    @enderror
+
     <button type="submit">Pedir</button>
+
+
 
 
 </form>
