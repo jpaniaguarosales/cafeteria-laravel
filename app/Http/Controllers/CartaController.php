@@ -5,32 +5,24 @@
 // Controller por seccion
 namespace App\Http\Controllers;
 
+use App\Clases\Carta;
 use Illuminate\Http\Request;
 
 class CartaController extends Controller
 {
     // en principio esto no deberia ir aqui pero lo estamos haciendo de introduccion
-    private function carta(): array
-    {
-        return [
-            ['codigo' => 'A', 'nombre' => 'Café solo', 'precio' => 1.20],
-            ['codigo' => 'B', 'nombre' => 'Café con leche', 'precio' => 1.50],
-            ['codigo' => 'C', 'nombre' => 'Bocadillo ', 'precio' => 2.80],
-            ['codigo' => 'D', 'nombre' => 'Agua', 'precio' => 1.00],
-        ];
-    }
 
     public function index()
     {
         return view('carta.index', [ // vista index que esta en la carpeta carta
-            'productos' => $this->carta(),
+            'productos' => Carta::carta(),
         ]);
     }
 
     public function view($codigo) // En la ruta hay una variable, ahora va en el parametro
     {
         $ficha = [];
-        foreach ($this->carta() as $p) {
+        foreach (Carta::carta() as $p) {
             if ($codigo === $p['codigo']) {
                 $ficha = $p;
                 break;

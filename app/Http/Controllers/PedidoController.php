@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Clases\Carta;
 use Illuminate\Http\Request;
 
 class PedidoController extends Controller
@@ -33,6 +34,23 @@ class PedidoController extends Controller
         $pedido = session('pedido');
 
         // dd($pedido);
+
+        $carta = Carta::carta();
+        $precio = 0;
+        $nombre = "";
+
+        foreach ($carta as $c) {
+            if ($c['codigo'] === $pedido['codigo']) {
+                $precio = $c['precio'];
+                $nombre = $c['nombre'];
+                break;
+            }
+        }
+
+        $total = $precio * $pedido['unidades'];
+        $pedido['total'] = $total;
+        $pedido['nombre'] = $nombre;
+
         return view('pedido.ok', [
             "pedido" => $pedido
         ]);
